@@ -45,7 +45,7 @@ echo "🌡️  Detecting CPU temperature sensors..."
 CPU_SENSOR=""
 
 # Loop through hardware monitors to find known CPU sensors
-for hwmon in /sys/class/hwmon/hwmon*/name 2>/dev/null; do
+for hwmon in /sys/class/hwmon/hwmon*/name; do
     if [ -f "$hwmon" ]; then
         sensor_name=$(cat "$hwmon" 2>/dev/null)
         if [[ "$sensor_name" == "coretemp" || "$sensor_name" == "k10temp" ]]; then
