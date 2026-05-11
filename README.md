@@ -24,11 +24,13 @@ To install on a new machine, simply clone the repository and run the install scr
 git clone [https://github.com/rafaelwms/linux-watercooler-display](https://github.com/rafaelwms/linux-watercooler-display) cpu-cooler
 cd cpu-cooler
 ./install.sh
+```
 
 What the script does:
 1. Automatic CPU detection: Automatically identifies if you have an Intel CPU (coretemp) or AMD (k10temp) via Linux hwmon.
 2. Permission configuration: Installs udev rules for USB device access (requires sudo).
 3. Setup method selection: • Docker: Generates a docker-compose.yml with the correct sensor mapped and starts the container. • Native: Creates a Python virtual environment, installs dependencies, and configures a systemd service to start on boot.
+
 🛠️ Useful Commands
 If you installed via Docker:
 # View real-time logs
@@ -60,9 +62,12 @@ Português
 • Para instalação Nativa: Python 3.6+ e systemd
 🚀 Instalação Automática
 Para instalar em uma máquina nova, simplesmente clone o repositório e rode o script. Ele perguntará se você prefere rodar via Docker ou via Python Nativo.
+
+```bash
 git clone [https://github.com/rafaelwms/linux-watercooler-display](https://github.com/rafaelwms/linux-watercooler-display) cpu-cooler
 cd cpu-cooler
 ./install.sh
+```
 
 O que o script faz:
 1. Detecção automática do processador: Identifica automaticamente via hardware monitor do Linux se você tem CPU Intel (coretemp) ou AMD (k10temp).
