@@ -21,7 +21,7 @@ An automated script to control USB CPU temperature displays on Linux systems. Su
 To install on a new machine, simply clone the repository and run the install script. It will ask if you prefer the Docker or Native installation.
 
 ```bash
-git clone [https://github.com/rafaelwms/linux-watercooler-display](https://github.com/rafaelwms/linux-watercooler-display) cpu-cooler
+git clone https://github.com/rafaelwms/linux-watercooler-display cpu-cooler
 cd cpu-cooler
 ./install.sh
 ```
@@ -84,7 +84,7 @@ To completely remove the CPU cooler service (Docker or Native) and all configura
 Para instalar em uma máquina nova, simplesmente clone o repositório e rode o script. Ele perguntará se você prefere rodar via Docker ou via Python Nativo.
 
 ```bash
-git clone [https://github.com/rafaelwms/linux-watercooler-display](https://github.com/rafaelwms/linux-watercooler-display) cpu-cooler
+git clone https://github.com/rafaelwms/linux-watercooler-display cpu-cooler
 cd cpu-cooler
 ./install.sh
 ```
