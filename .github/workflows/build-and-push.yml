@@ -38,7 +38,7 @@ jobs:
         context: .
         file: ./Dockerfile
         push: true
-        tags: ghcr.io/${{ github.actor }}/cpu-cooler:${{ github.sha }}
+        tags: ghcr.io/${{ github.actor }}/linux-watercooler-display:${{ github.sha }}
         labels: org.opencontainers.image.revision=${{ github.sha }},
                 org.opencontainers.image.version=${GITHUB_REF}
 
