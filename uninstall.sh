@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # CPU Cooler Uninstallation Script
-# This script removes all configurations and services installed by install.sh
+# This script removes all configurations, services, and containers installed by install.sh
 
 set -e  # Exit on any error
 
@@ -19,14 +19,27 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "📁 Project directory: $SCRIPT_DIR"
 echo
 
-# Stop and disable systemd service
+# Check and stop Docker container if docker-compose exists
+if [[ -f "$SCRIPT_DIR/docker-compose.yml" ]]; then
+    echo "🐳 Found Docker installation. Stopping and removing containers..."
+    cd "$SCRIPT_DIR"
+    if command -v docker &> /dev/null; then
+        docker compose down || true
+        rm -f "$SCRIPT_DIR/docker-compose.yml"
+        echo "✅ Docker container stopped and compose file removed"
+    else
+        echo "⚠️  Docker command not found, but docker-compose.yml exists."
+    fi
+fi
+
+# Stop and disable systemd service (Native method)
 echo "🛑 Stopping and disabling systemd service..."
-if systemctl --user is-enabled cpu-cooler.service &>/dev/null; then
+if systemctl --user is-enabled cpu-cooler.service &>/dev/null || systemctl --user is-active cpu-cooler.service &>/dev/null; then
     systemctl --user stop cpu-cooler.service 2>/dev/null || true
     systemctl --user disable cpu-cooler.service 2>/dev/null || true
     echo "✅ Service stopped and disabled"
 else
-    echo "ℹ️  Service was not enabled"
+    echo "ℹ️  Systemd service was not active"
 fi
 
 # Remove systemd service file
@@ -34,8 +47,6 @@ if [[ -f ~/.config/systemd/user/cpu-cooler.service ]]; then
     rm -f ~/.config/systemd/user/cpu-cooler.service
     systemctl --user daemon-reload
     echo "✅ systemd service file removed"
-else
-    echo "ℹ️  systemd service file not found"
 fi
 
 # Remove udev rule (requires sudo)
@@ -62,8 +73,17 @@ if [[ -d "$SCRIPT_DIR/.venv" ]]; then
     else
         echo "ℹ️  Python virtual environment kept"
     fi
+fi
+
+# Check for any remaining processes
+echo
+echo "🔍 Checking for running processes..."
+if pgrep -f "cpu_cooler.py" >/dev/null; then
+    echo "⚠️  Found running cpu_cooler.py processes. Terminating..."
+    pkill -f "cpu_cooler.py" || true
+    echo "✅ Processes terminated"
 else
-    echo "ℹ️  No virtual environment found"
+    echo "ℹ️  No running native processes found"
 fi
 
 # Ask about removing project directory
@@ -81,40 +101,12 @@ if [[ $REPLY =~ ^[Yy]$ ]]; then
         echo "✅ Project directory removed completely"
         echo
         echo "🎉 Uninstallation completed successfully!"
-        echo "   All traces of CPU Cooler have been removed from your system."
         exit 0
     else
         echo "ℹ️  Project directory removal cancelled"
     fi
-else
-    echo "ℹ️  Project directory kept"
-fi
-
-# Check for any remaining processes
-echo
-echo "🔍 Checking for running processes..."
-if pgrep -f "cpu_cooler.py" >/dev/null; then
-    echo "⚠️  Found running cpu_cooler.py processes. Terminating..."
-    pkill -f "cpu_cooler.py" || true
-    echo "✅ Processes terminated"
-else
-    echo "ℹ️  No running processes found"
 fi
 
 echo
 echo "🎉 Uninstallation completed successfully!"
-echo
-echo "📋 Summary of removed components:"
-echo "   ✅ systemd service (cpu-cooler.service)"
-echo "   ✅ udev rule (/etc/udev/rules.d/99-cpu-cooler.rules)"
-echo "   ✅ Running processes"
-if [[ ! -d "$SCRIPT_DIR/.venv" ]]; then
-    echo "   ✅ Python virtual environment"
-fi
-echo
-echo "📁 Remaining files:"
-echo "   - Project directory: $SCRIPT_DIR"
-echo "   - Source code and configuration files"
-echo
-echo "💡 To completely remove the project, run this script again and"
-echo "   choose to delete the project directory when prompted."
+echo "💡 To completely remove the project, run this script again and choose to delete the project directory when prompted."
